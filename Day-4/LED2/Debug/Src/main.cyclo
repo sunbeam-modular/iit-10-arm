@@ -1,0 +1,5 @@
+../Inc/system_stm32f4xx.h:128:20:DelayMs	2
+../Src/main.c:35:6:led_init	1
+../Src/main.c:47:6:led_on_all	1
+../Src/main.c:51:6:led_off_all	1
+../Src/main.c:56:5:main	1
