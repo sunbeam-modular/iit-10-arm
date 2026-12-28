@@ -34,12 +34,12 @@ bool lcd16x2_i2c_init(I2C_HandleTypeDef *pI2cHandle);
 void lcd16x2_i2c_setCursor(uint8_t row, uint8_t col);
 void lcd16x2_i2c_clear(void);
 void lcd16x2_i2c_1stLine(void);
-void lcd16x2_i2c_2ndLine(void);
+
 
 void lcd16x2_i2c_printf(const char* str);
 
 void print_first_line(char *message);
-void print_second_line(char *message);
+
 
 
 #endif /* LCD16X2_I2C_H_ */

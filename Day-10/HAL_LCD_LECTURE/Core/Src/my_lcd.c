@@ -221,10 +221,6 @@ void lcd16x2_i2c_1stLine(void)
     lcd16x2_i2c_setCursor(0, 0);
 }
 
-void lcd16x2_i2c_2ndLine(void)
-{
-    lcd16x2_i2c_setCursor(1, 0);
-}
 
 /* -------------------------------------------------------------
  * Function: lcd16x2_i2c_printf
@@ -250,16 +246,6 @@ void print_first_line(char *message)
     lcd16x2_i2c_printf("                ");  // Clear 16 characters
 
     lcd16x2_i2c_setCursor(0, 0);
-    lcd16x2_i2c_printf(message);
-}
-
-// Function to print on LCD second line
-void print_second_line(char *message)
-{
-    lcd16x2_i2c_setCursor(1, 0);
-    lcd16x2_i2c_printf("                ");  // Clear 16 characters
-
-    lcd16x2_i2c_setCursor(1, 0);
     lcd16x2_i2c_printf(message);
 }
 
