@@ -1,0 +1,5 @@
+../Core/Src/lis3dsh.c:26:6:LIS3DSH_WriteIO	24	static
+../Core/Src/lis3dsh.c:43:6:LIS3DSH_ReadIO	24	static
+../Core/Src/lis3dsh.c:65:6:LIS3DSH_Init	24	static
+../Core/Src/lis3dsh.c:80:17:LIS3DSH_Get_RawData	32	static
+../Core/Src/lis3dsh.c:101:6:LIS3DSH_Data_Ready	16	static
