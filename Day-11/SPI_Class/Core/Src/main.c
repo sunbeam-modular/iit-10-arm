@@ -68,12 +68,16 @@ void ACC_ReadData(uint8_t *x_l, uint8_t *x_h,uint8_t *y_l, uint8_t *y_h,uint8_t 
 
 void ACC_Write(uint8_t reg, uint8_t data)
 {
+	//start
     HAL_GPIO_WritePin(GPIOE, GPIO_PIN_3, GPIO_PIN_RESET);
 
+    //send address
     HAL_SPI_Transmit(&hspi1, &reg, 1, HAL_MAX_DELAY);
 
+    //send data
     HAL_SPI_Transmit(&hspi1, &data, 1, HAL_MAX_DELAY);
 
+    //stop
     HAL_GPIO_WritePin(GPIOE, GPIO_PIN_3, GPIO_PIN_SET);
 }
 
@@ -82,14 +86,19 @@ void ACC_Write(uint8_t reg, uint8_t data)
 
 void ACC_Read(uint8_t reg, uint8_t *data, uint8_t size)
 {
+	//Make A7 bit 1 to read opration
     uint8_t spiReg = reg | 0x80;
 
+    // start
     HAL_GPIO_WritePin(GPIOE, GPIO_PIN_3, GPIO_PIN_RESET);
 
+    // add send
     HAL_SPI_Transmit(&hspi1, &spiReg, 1, HAL_MAX_DELAY);
 
+    // recevie data
     HAL_SPI_Receive(&hspi1, data, size, HAL_MAX_DELAY);
 
+    //stop
     HAL_GPIO_WritePin(GPIOE, GPIO_PIN_3, GPIO_PIN_SET);
 }
 
@@ -114,6 +123,17 @@ void ACC_Init(void)
 #define ACC_STATUS_REG       0x27
 #define ACC_STATUS_MASK      0x07
 
+uint8_t ACC_DataReady(void)
+{
+	uint8_t status;
+	do
+	{
+		ACC_Read(ACC_STATUS_REG, &status, 1);
+	}while(  (status &ACC_STATUS_MASK )  == 0 );
+	return 1;
+
+}
+
 
 //----------------------------------------------------------
 
@@ -132,8 +152,17 @@ void ACC_Init(void)
 #define ACC_OUT_Z_H    0x2D
 
 /* Read X, Y and Z axis values */
+void ACC_ReadData(uint8_t *x_l, uint8_t *x_h,uint8_t *y_l, uint8_t *y_h,uint8_t *z_l, uint8_t *z_h)
+{
+  // Read X axis values
+	ACC_Read(ACC_OUT_X_L, x_l, 1);
+	ACC_Read(ACC_OUT_X_H, x_h, 1);
 
+  // Read Y axis values
 
+  // Read Y axis values
+
+}
 
 
 /* USER CODE END 0 */
@@ -170,8 +199,13 @@ int main(void)
   MX_SPI1_Init();
   /* USER CODE BEGIN 2 */
 
+  // Initialize the accelerometer
   ACC_Init();
+
+  // Define variables to hold low and high bytes of X, Y, and Z axis data
   uint8_t x_l, x_h, y_l, y_h, z_l, z_h;
+
+  // Combine low and high bytes to form 16-bit signed integers for X, Y, and Z axes
   int16_t x, y, z;
 
 
@@ -181,7 +215,35 @@ int main(void)
   /* USER CODE BEGIN WHILE */
   while (1)
   {
+    // Wait for accelerometer data to be ready
+	  ACC_DataReady();
 
+    // Read accelerometer data for X, Y, and Z axes
+	  ACC_ReadData(&x_l, &x_h, &y_l, &y_h, &z_l, &z_h);
+
+    // Combine low and high bytes to form 16-bit signed integers for X, Y, and Z axes
+	  x = ( (int16_t ) x_h << 8) | x_l ;
+
+
+    // Glow LEDs based on X-axis acceleration
+	  if( x > -4048    )
+	  {
+		  HAL_GPIO_WritePin(GPIOD, GPIO_PIN_14, GPIO_PIN_SET);
+	  }
+	  else
+	  {
+		  HAL_GPIO_WritePin(GPIOD, GPIO_PIN_14, GPIO_PIN_RESET);
+	  }
+
+
+	  if( x < -4048    )
+	  {
+		  HAL_GPIO_WritePin(GPIOD, GPIO_PIN_12, GPIO_PIN_SET);
+	  }
+	  else
+	  {
+		  HAL_GPIO_WritePin(GPIOD, GPIO_PIN_12, GPIO_PIN_RESET);
+	  }
 	  
 
 	   /* Combine low and high bytes */
